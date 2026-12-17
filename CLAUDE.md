@@ -8,9 +8,9 @@ Halaman web statis, berdiri sendiri (tidak memakai backend POS).
 - Test: Vitest + jsdom
 
 ## Perintah
-- `npm run dev -w label-rak` → http://localhost:5174
-- `npm run test -w label-rak`
-- `npm run typecheck -w label-rak`
+- `npm run dev` → http://localhost:5174
+- `npm test`
+- `npm run typecheck`
 
 ## Aturan
 - Acuan: `docs/prd.md` dan `data/README.md`. Ubah dokumen dulu, baru kode
