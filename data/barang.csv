@@ -1,0 +1,32 @@
+sku,nama,lokasi,jumlah
+KOP-0001,Biji Kopi Arabika Gayo 1 kg,A-01-1,2
+KOP-0002,Biji Kopi Robusta Temanggung 1 kg,A-01-1,2
+KOP-0003,Biji Kopi House Blend 1 kg,A-01-2,2
+KOP-0004,Biji Kopi Decaf 500 g,A-01-2,1
+KOP-0005,Kopi Bubuk Tubruk 500 g,A-02-1,1
+TEH-0001,Teh Melati Tubruk 250 g,A-02-1,1
+TEH-0002,Teh Celup Hitam isi 100,A-02-1,1
+SIR-0001,Sirup Karamel 750 ml,B-01-1,1
+SIR-0002,Sirup Vanila 750 ml,B-01-1,1
+SIR-0003,Sirup Hazelnut 750 ml,B-01-1,1
+SIR-0004,Saus Cokelat 1 kg,B-01-1,1
+GUL-0001,Gula Pasir 1 kg,B-01-2,3
+GUL-0002,Gula Aren Cair 1 L,B-01-2,2
+SUS-0001,Susu Segar Full Cream 1 L,C-01-1,4
+SUS-0002,Susu Oat 1 L,C-01-1,2
+SUS-0003,Krimer Kental Manis 490 g,C-01-1,2
+MKN-0001,Roti Tawar Kupas,C-01-2,1
+MKN-0002,Mentega Tawar 200 g,C-01-2,1
+MKN-0003,Adonan Croissant Beku isi 10,C-01-2,1
+KMS-0001,Cup Plastik 12 oz isi 50,D-01-1,3
+KMS-0002,Cup Plastik 16 oz isi 50,D-01-1,3
+KMS-0003,Tutup Cup Sealer Roll,D-01-1,1
+KMS-0004,Cup Kertas Panas 8 oz isi 50,D-01-1,2
+KMS-0005,Sedotan Kertas isi 100,D-01-2,2
+KMS-0006,Kantong Plastik Bawa Pulang isi 100,D-01-2,1
+KMS-0007,Tisu Makan isi 250,D-02-1,2
+KMS-0008,Sarung Tangan Plastik isi 100,D-02-1,1
+RTL-0001,Kopi Kemasan House Blend 200 g,E-01-1,6
+RTL-0002,Kopi Drip Bag Arabika isi 10,E-01-1,6
+RTL-0003,Air Mineral Botol 600 ml,E-01-2,4
+RTL-0004,Keripik Pisang 150 g,E-01-2,4

@@ -1,0 +1,14 @@
+sku,nama,lokasi,jumlah
+KOP-0001,Biji Kopi Arabika Gayo 1 kg,A-01-1,1
+KOP-0001,Duplikat SKU (harus ditandai),A-01-1,1
+kop-0099 ,"Kopi, Susu & Gula Sachet ""3in1"" isi 20",a-02-1,1
+SIR-0099,Sirup Rasa Sangat Panjang Sekali Untuk Menguji Pemotongan Teks Nama Barang Di Label Kecil 750 ml,B-01-1,1
+TEH-0099,Teh Tanpa Lokasi,,1
+,Barang Tanpa SKU,A-02-1,1
+CAFÉ-001,SKU Ada Huruf Non-ASCII (tidak bisa Code 128),A-02-1,1
+GUL-0099,Jumlah Nol,B-01-2,0
+GUL-0098,Jumlah Bukan Angka,B-01-2,dua
+GUL-0097,Jumlah Kosong (default 1),B-01-2,
+
+SUS-0099,Baris Sebelumnya Kosong,C-01-1,1
+KMS-0099,Jumlah Banyak,D-01-1,40

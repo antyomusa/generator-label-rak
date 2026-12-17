@@ -1,0 +1,191 @@
+:root {
+  --tinta: #1a1a1a;
+  --redup: #5f6368;
+  --garis: #d0d4d9;
+  --latar: #eef0f3;
+  --aksen: #1f5fbf;
+  --error: #b3261e;
+  --peringatan: #8a5a00;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  color: var(--tinta);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(300px, 380px) 1fr;
+  height: 100vh;
+  background: var(--latar);
+}
+
+/* ---------- Panel kontrol ---------- */
+.kontrol {
+  overflow-y: auto;
+  padding: 20px;
+  background: #fff;
+  border-right: 1px solid var(--garis);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.kontrol h1 { font-size: 1.25rem; margin: 0; }
+.kontrol h2 { font-size: 0.95rem; margin: 0 0 6px; color: var(--error); }
+.bidang { display: flex; flex-direction: column; gap: 6px; }
+.bidang > label, summary, legend { font-weight: 600; font-size: 0.9rem; }
+summary { cursor: pointer; }
+details[open] summary { margin-bottom: 6px; }
+.petunjuk { margin: 0; font-size: 0.8rem; color: var(--redup); }
+textarea, select {
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 8px;
+  border: 1px solid var(--garis);
+  border-radius: 6px;
+  width: 100%;
+}
+textarea { font-family: ui-monospace, Consolas, monospace; resize: vertical; white-space: pre; }
+fieldset.pilihan { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+fieldset.pilihan legend { width: 100%; margin-bottom: 4px; padding: 0; }
+fieldset.pilihan label { font-size: 0.9rem; }
+.baris-tombol { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+button {
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 6px 12px;
+  border: 1px solid var(--garis);
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+button:hover { background: #f4f6f8; }
+button.utama { background: var(--aksen); border-color: var(--aksen); color: #fff; font-weight: 600; padding: 10px; }
+button.utama:hover { background: #184c99; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+:focus-visible { outline: 2px solid var(--aksen); outline-offset: 2px; }
+.aksi { display: flex; flex-direction: column; gap: 8px; position: sticky; bottom: -20px; background: #fff; padding: 8px 0 20px; }
+#ringkasan { margin: 0; font-size: 0.85rem; color: var(--redup); }
+#daftar-masalah { margin: 0; padding-left: 18px; font-size: 0.8rem; display: flex; flex-direction: column; gap: 3px; }
+#daftar-masalah .error { color: var(--error); }
+#daftar-masalah .peringatan { color: var(--peringatan); }
+
+/* ---------- Pratinjau ---------- */
+#area-cetak {
+  overflow: auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+.kosong { color: var(--redup); margin-top: 20vh; }
+
+.halaman {
+  width: 210mm;
+  height: 297mm;
+  flex: none;
+  background: #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.15);
+  display: grid;
+  justify-content: center;
+  align-content: start;
+  overflow: hidden;
+}
+
+/* ---------- Label ---------- */
+/* Ukuran huruf memakai satuan container (cqh/cqw) agar ikut membesar sesuai ukuran label. */
+.label {
+  container-type: size;
+  overflow: hidden;
+  border: 0.2mm dashed #9aa0a6; /* garis potong */
+  background: #fff;
+  color: #000;
+}
+/* Padding & grid di elemen dalam, karena cqh/cqw di .label sendiri mengacu ke container induknya. */
+.dalam { height: 100%; padding: 6cqh 4cqw; display: grid; gap: 3cqh; }
+.logo { height: 100%; max-height: 14cqh; width: auto; max-width: 25cqw; object-fit: contain; flex: none; }
+.kode { min-height: 0; min-width: 0; }
+.kode svg { display: block; width: 100%; height: 100%; }
+
+/* Label barang · barcode: nama di atas, info, barcode mengisi sisa tinggi */
+.label-barang .dalam { grid-template-rows: auto auto 1fr; }
+.label-barang .kepala { display: flex; gap: 2cqw; align-items: center; min-width: 0; }
+.label-barang .nama {
+  font-weight: 700;
+  font-size: min(11cqh, 7cqw);
+  line-height: 1.15;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.label-barang .info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2cqw;
+  font-size: min(9cqh, 6cqw);
+  white-space: nowrap;
+}
+.label-barang .sku b { font-family: ui-monospace, Consolas, monospace; }
+.label-barang .lokasi {
+  font-family: ui-monospace, Consolas, monospace;
+  font-weight: 700;
+  border: 0.25mm solid #000;
+  padding: 0 1.5cqw;
+  border-radius: 0.6mm;
+}
+
+/* Label barang · QR: QR persegi di kiri, teks di kanan */
+.label-barang.kode-qr .dalam {
+  grid-template-columns: 88cqh 1fr;
+  grid-template-rows: 1fr auto;
+  grid-template-areas: 'kode kepala' 'kode info';
+  column-gap: 4cqw;
+}
+.label-barang.kode-qr .kode { grid-area: kode; width: 88cqh; height: 88cqh; }
+.label-barang.kode-qr .kepala { grid-area: kepala; flex-direction: column; align-items: flex-start; }
+.label-barang.kode-qr .nama { -webkit-line-clamp: 4; font-size: min(9cqh, 5.5cqw); overflow-wrap: break-word; }
+.label-barang.kode-qr .info { grid-area: info; flex-direction: column; align-items: flex-start; }
+
+/* Label rak · barcode: kode lokasi besar, barcode di bawah */
+.label-rak .dalam { grid-template-rows: 1fr 26cqh; }
+.label-rak .teks { display: grid; grid-template-rows: auto 1fr auto; min-height: 0; }
+.label-rak .kepala { display: flex; align-items: center; gap: 2cqw; font-size: min(9cqh, 5cqw); color: #333; min-height: 0; }
+.label-rak .keterangan { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.label-rak .kode-lokasi {
+  /* --n = jumlah karakter (min 6). Lebar huruf monospace ±0,6em → muat dalam ±90% lebar label. */
+  font-size: min(36cqh, calc(150cqw / var(--n, 6)));
+  font-family: ui-monospace, Consolas, monospace;
+  font-weight: 800;
+  line-height: 1;
+  align-self: center;
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+}
+.label-rak .isi { font-size: min(7cqh, 4cqw); color: #555; }
+
+/* Label rak · QR: teks di kiri, QR di kanan */
+.label-rak.kode-qr .dalam { grid-template-rows: 1fr; grid-template-columns: 1fr 88cqh; column-gap: 4cqw; }
+.label-rak.kode-qr .kode { width: 88cqh; height: 88cqh; }
+.label-rak.kode-qr .kode-lokasi { font-size: min(40cqh, calc((96cqw - 88cqh) * 1.5 / var(--n, 6))); }
+
+/* ---------- Cetak: hanya area label ---------- */
+@page { size: A4; margin: 0; }
+
+@media print {
+  body { display: block; height: auto; background: #fff; }
+  .no-print { display: none !important; }
+  #area-cetak { overflow: visible; padding: 0; gap: 0; display: block; }
+  .halaman { box-shadow: none; break-after: page; }
+  .halaman:last-child { break-after: auto; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+@media (max-width: 760px) {
+  body { grid-template-columns: 1fr; height: auto; }
+  .kontrol { border-right: 0; border-bottom: 1px solid var(--garis); }
+  .aksi { position: static; }
+}

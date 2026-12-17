@@ -1,0 +1,14 @@
+kode_lokasi,zona,keterangan
+A-01-1,Gudang Kering,Biji kopi - rak 1 bawah
+A-01-2,Gudang Kering,Biji kopi - rak 1 atas
+A-02-1,Gudang Kering,Kopi bubuk & teh
+B-01-1,Gudang Kering,Sirup & saus
+B-01-2,Gudang Kering,Gula & pemanis
+C-01-1,Chiller,Susu & krimer
+C-01-2,Chiller,Bahan makanan dingin
+D-01-1,Gudang Kemasan,Cup & tutup
+D-01-2,Gudang Kemasan,Sedotan & kantong
+D-02-1,Gudang Kemasan,Tisu & perlengkapan
+E-01-1,Rak Toko,Display kopi kemasan
+E-01-2,Rak Toko,Display snack & minuman botol
+E-02-1,Rak Toko,Merchandise (kosong - stok habis)
